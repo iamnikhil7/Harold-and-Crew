@@ -2,7 +2,7 @@
 
 **Regain your rhythm.** Harold & Crew is a wellness companion web app. Harold, a soft little lion, quietly notices your patterns in sleep, energy and movement, reflects them back in simple human language instead of charts, and suggests small, real-world steps and community activities that fit how you are doing.
 
-**Live app:** [harold-and-crew-app.vercel.app](https://harold-and-crew-app.vercel.app)
+**Live app:** [haroldandcrew-app-sigma.vercel.app](https://haroldandcrew-app-sigma.vercel.app)
 
 ![Landing page](docs/design-references/01-landing.png)
 
