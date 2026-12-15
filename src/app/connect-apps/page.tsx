@@ -78,7 +78,7 @@ export default function ConnectAppsPage() {
 
   return (
     <div
-      className="relative min-h-full flex flex-col"
+      className="relative min-h-full flex flex-col app-screen"
       style={{ background: "var(--gradient-page)" }}
     >
       {/* Top Harold peek — curious, happy */}

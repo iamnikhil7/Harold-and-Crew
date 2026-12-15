@@ -18,8 +18,6 @@ export const metadata: Metadata = {
   viewport: {
     width: "device-width",
     initialScale: 1,
-    maximumScale: 1,
-    userScalable: false,
     viewportFit: "cover",
   },
 };
@@ -29,7 +27,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="h-full flex items-center justify-center">
+      <body className="min-h-full">
         <ViewModeProvider>{children}</ViewModeProvider>
       </body>
     </html>

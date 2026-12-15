@@ -109,7 +109,7 @@ export default function HubPage() {
 
   return (
     <div
-      className="min-h-full flex flex-col"
+      className="min-h-full flex flex-col app-screen"
       style={{ background: "var(--gradient-page)" }}
     >
       <PhoneHeader

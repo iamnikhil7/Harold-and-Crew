@@ -164,7 +164,7 @@ export default function HaroldChatPage() {
 
   return (
     <div
-      className="min-h-full flex flex-col"
+      className="min-h-full flex flex-col app-screen"
       style={{ background: "var(--gradient-page)" }}
     >
       <PhoneHeader

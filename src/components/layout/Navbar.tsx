@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useViewMode } from "@/components/ViewModeProvider";
 
 const navLinks = [
   { href: "/#about", label: "About", isSection: true },
@@ -14,7 +13,6 @@ const navLinks = [
 
 export default function Navbar() {
   const pathname = usePathname();
-  const { mode } = useViewMode();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -24,13 +22,10 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isDesktop = mode === "desktop";
 
   return (
     <nav
-      className={`${
-        isDesktop ? "fixed" : "absolute"
-      } top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
           ? "shadow-sm"
           : "bg-transparent"
@@ -47,9 +42,7 @@ export default function Navbar() {
       }
     >
       <div
-        className={`${
-          isDesktop ? "max-w-6xl mx-auto px-6 h-16" : "px-4 h-14"
-        } flex items-center justify-between`}
+        className="max-w-6xl mx-auto px-4 md:px-6 h-14 md:h-16 flex items-center justify-between"
       >
         <Link
           href="/"
@@ -74,7 +67,6 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {isDesktop && (
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = !link.isSection && pathname === link.href;
@@ -99,11 +91,10 @@ export default function Navbar() {
               Get Started
             </Link>
           </div>
-        )}
 
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className={`flex flex-col gap-1.5 p-2 ${isDesktop ? "md:hidden" : ""}`}
+          className="flex flex-col gap-1.5 p-2 md:hidden"
         >
           <span
             className="w-5 h-0.5 transition-all duration-300 origin-center"
@@ -121,7 +112,7 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`${isDesktop ? "md:hidden" : ""} overflow-hidden transition-all duration-300 ease-in-out ${
+        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
           menuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
