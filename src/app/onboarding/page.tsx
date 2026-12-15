@@ -3,11 +3,13 @@
 import { useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
 import { questions } from "@/lib/questions";
 import { archetypes } from "@/lib/archetypes";
 import { calculateArchetypeScores } from "@/lib/scoring";
 import QuestionCard from "@/components/QuestionCard";
+import PhoneHeader from "@/components/PhoneHeader";
+import PillButton from "@/components/PillButton";
+import MascotImage from "@/components/MascotImage";
 
 type Responses = Record<number, string | string[] | number | null>;
 
@@ -31,151 +33,84 @@ function IntroScreen({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className="text-center max-w-sm mx-auto px-4"
+      transition={{ duration: 0.5 }}
+      className="text-center max-w-md mx-auto px-5"
     >
-      <div className="mb-8">
-        <motion.div
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <Image
-            src="/harold-mascot.png"
-            alt="Harold"
-            width={100}
-            height={100}
-            className="mx-auto rounded-[28%] shadow-xl shadow-black/30 ring-1 ring-white/[0.06]"
-          />
-        </motion.div>
-      </div>
+      <motion.div
+        animate={{ y: [0, -8, 0] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        className="mb-6"
+      >
+        <MascotImage
+          name="harold-happy"
+          alt="Harold"
+          width={150}
+          height={150}
+          className="mx-auto object-contain"
+          style={{ filter: "drop-shadow(0 18px 34px rgba(100,80,60,0.25))" }}
+        />
+      </motion.div>
 
-      <h1 className="font-serif text-3xl mb-3">A few honest questions</h1>
-      <p className="text-sm text-muted leading-relaxed mb-8 max-w-xs mx-auto">
-        This takes about 4 minutes. No wrong answers — just you, being honest
-        with yourself.
+      <h1
+        className="mb-3"
+        style={{
+          fontFamily: '"DM Serif Display", Georgia, serif',
+          fontStyle: "italic",
+          color: "#2C2418",
+          fontSize: "clamp(1.7rem, 5.5vw, 2.1rem)",
+        }}
+      >
+        A few honest questions
+      </h1>
+      <p
+        className="text-sm leading-relaxed mb-7 max-w-xs mx-auto"
+        style={{ color: "var(--muted)" }}
+      >
+        Six quick prompts. No wrong answers — just you, being honest with
+        yourself.
       </p>
 
-      <div className="mb-8 p-4 rounded-2xl bg-surface border border-border text-left">
-        <p className="text-xs text-muted/60 mb-3">
-          Would you prefer gentler phrasing for sensitive topics?
+      <div
+        className="mb-7 p-4 rounded-2xl text-left"
+        style={{
+          background: "rgba(255,255,255,0.85)",
+          border: "1px solid rgba(180,165,140,0.25)",
+        }}
+      >
+        <p className="text-xs mb-3" style={{ color: "var(--muted)" }}>
+          Prefer gentler phrasing for sensitive topics?
         </p>
         <div className="flex gap-2">
           <button
-            onClick={() => !sensitivityMode && onToggleSensitivity()}
-            className={`flex-1 py-2 rounded-lg text-xs font-medium transition-all ${
-              !sensitivityMode
-                ? "bg-accent text-background"
-                : "bg-surface-light text-muted hover:text-foreground"
-            }`}
+            onClick={() => sensitivityMode && onToggleSensitivity()}
+            className="flex-1 py-2 rounded-lg text-xs font-medium transition-all"
+            style={{
+              background: !sensitivityMode ? "#3D3529" : "transparent",
+              color: !sensitivityMode ? "#F5F0E8" : "var(--muted)",
+            }}
           >
             Standard
           </button>
           <button
-            onClick={() => sensitivityMode || onToggleSensitivity()}
-            className={`flex-1 py-2 rounded-lg text-xs font-medium transition-all ${
-              sensitivityMode
-                ? "bg-accent text-background"
-                : "bg-surface-light text-muted hover:text-foreground"
-            }`}
+            onClick={() => !sensitivityMode && onToggleSensitivity()}
+            className="flex-1 py-2 rounded-lg text-xs font-medium transition-all"
+            style={{
+              background: sensitivityMode ? "#3D3529" : "transparent",
+              color: sensitivityMode ? "#F5F0E8" : "var(--muted)",
+            }}
           >
-            Sensitive mode
+            Sensitive
           </button>
         </div>
       </div>
 
-      <motion.button
-        whileHover={{ scale: 1.04 }}
-        whileTap={{ scale: 0.97 }}
-        onClick={onStart}
-        className="w-full py-3.5 rounded-xl font-semibold text-sm bg-gradient-primary text-white shadow-lg shadow-accent/20"
-      >
-        Let&apos;s begin
-      </motion.button>
+      <PillButton onClick={onStart}>Let&apos;s begin</PillButton>
 
-      <p className="text-xs text-muted/30 mt-4">
+      <p className="text-xs mt-4" style={{ color: "var(--muted-soft)" }}>
         Your answers stay private and on your device.
       </p>
-    </motion.div>
-  );
-}
-
-/* ─── Result screen ─────────────────────────────────────────────── */
-function ResultScreen({
-  archetype,
-  onContinue,
-  onRetake,
-}: {
-  archetype: (typeof archetypes)[0];
-  onContinue: () => void;
-  onRetake: () => void;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className="max-w-sm w-full mx-auto px-4 text-center"
-    >
-      <p className="text-xs text-muted/40 uppercase tracking-[0.15em] mb-5">
-        Your Archetype
-      </p>
-
-      <div className="mb-6">
-        <motion.div
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <Image
-            src="/harold-mascot.png"
-            alt="Harold"
-            width={120}
-            height={120}
-            className="mx-auto rounded-[28%] shadow-xl shadow-black/30 ring-1 ring-white/[0.06]"
-          />
-        </motion.div>
-      </div>
-
-      <h1
-        className="font-serif text-3xl mb-1"
-        style={{ color: "var(--accent)" }}
-      >
-        {archetype.icon} {archetype.name}
-      </h1>
-      <p className="text-xs text-muted/40 mb-6">
-        Wellness baseline: {archetype.wellnessBaseline}%
-      </p>
-
-      <div className="p-5 rounded-2xl bg-surface border border-border mb-6 text-left space-y-3">
-        <p className="text-sm leading-relaxed text-muted">
-          {archetype.description}
-        </p>
-        <div className="pt-1 border-t border-border space-y-1.5">
-          {archetype.keyTraits.slice(0, 3).map((trait) => (
-            <div key={trait} className="flex items-start gap-2 text-xs text-muted/60">
-              <span className="text-accent/60 mt-px flex-shrink-0">•</span>
-              <span>{trait}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <motion.button
-        whileHover={{ scale: 1.04 }}
-        whileTap={{ scale: 0.97 }}
-        onClick={onContinue}
-        className="w-full py-3.5 rounded-xl font-semibold text-sm bg-gradient-primary text-white shadow-lg shadow-accent/20 mb-4"
-      >
-        Meet Harold →
-      </motion.button>
-
-      <button
-        onClick={onRetake}
-        className="text-xs text-muted/30 hover:text-muted/60 transition-colors"
-      >
-        Retake quiz
-      </button>
     </motion.div>
   );
 }
@@ -183,13 +118,12 @@ function ResultScreen({
 /* ─── Main page ─────────────────────────────────────────────────── */
 export default function OnboardingPage() {
   const router = useRouter();
-  const [phase, setPhase] = useState<"intro" | "questions" | "result">("intro");
+  const [phase, setPhase] = useState<"intro" | "questions">("intro");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [responses, setResponses] = useState<Responses>(() =>
-    Object.fromEntries(questions.map((q) => [q.id, null]))
+    Object.fromEntries(questions.map((q) => [q.id, null])),
   );
   const [sensitivityMode, setSensitivityMode] = useState(false);
-  const [resultArchetype, setResultArchetype] = useState<(typeof archetypes)[0] | null>(null);
 
   const currentQuestion = questions[currentIndex];
 
@@ -197,7 +131,7 @@ export default function OnboardingPage() {
     (value: string | string[] | number) => {
       setResponses((prev) => ({ ...prev, [currentQuestion.id]: value }));
     },
-    [currentQuestion.id]
+    [currentQuestion.id],
   );
 
   const handleNext = useCallback(() => {
@@ -205,7 +139,6 @@ export default function OnboardingPage() {
       setCurrentIndex((i) => i + 1);
       return;
     }
-    // Last question — calculate archetype
     const responseArr = buildResponseArray(responses);
     const result = calculateArchetypeScores(responseArr);
     const archetype =
@@ -219,53 +152,48 @@ export default function OnboardingPage() {
           archetypeId: archetype.id,
           completedAt: new Date().toISOString(),
           scores: result.allScores,
-        })
+        }),
       );
-    } catch {
-      // localStorage unavailable — continue anyway
-    }
+    } catch {}
 
-    setResultArchetype(archetype);
-    setPhase("result");
-  }, [currentIndex, responses]);
+    router.push("/connect-apps");
+  }, [currentIndex, responses, router]);
 
   const handleBack = useCallback(() => {
     if (currentIndex > 0) setCurrentIndex((i) => i - 1);
   }, [currentIndex]);
 
-  const handleRetake = useCallback(() => {
-    setResponses(Object.fromEntries(questions.map((q) => [q.id, null])));
-    setCurrentIndex(0);
-    setResultArchetype(null);
-    setPhase("questions");
-  }, []);
-
   return (
-    <div className="min-h-full bg-background flex flex-col">
-      {/* Minimal header */}
-      <div className="flex items-center justify-between px-4 pt-4 pb-2 flex-shrink-0">
-        <div className="flex items-center gap-2">
-          <Image
-            src="/harold-mascot.png"
-            alt="Harold"
-            width={26}
-            height={26}
-            className="rounded-lg"
-          />
-          <span className="text-xs text-muted/40 font-medium">Harold &amp; Crew</span>
-        </div>
-        {phase === "questions" && (
-          <button
-            onClick={() => setSensitivityMode((m) => !m)}
-            className="text-[10px] text-muted/30 hover:text-muted/50 transition-colors px-2 py-1"
-          >
-            {sensitivityMode ? "Sensitive: ON" : "Sensitive: OFF"}
-          </button>
-        )}
-      </div>
+    <div
+      className="min-h-full flex flex-col"
+      style={{ background: "var(--gradient-page)" }}
+    >
+      <PhoneHeader
+        right={
+          phase === "questions" ? (
+            <div className="flex items-center gap-3">
+              {currentIndex > 0 && (
+                <button
+                  onClick={handleBack}
+                  className="text-xs"
+                  style={{ color: "var(--muted-soft)" }}
+                >
+                  Back
+                </button>
+              )}
+              <button
+                onClick={() => setSensitivityMode((m) => !m)}
+                className="text-[10px]"
+                style={{ color: "var(--muted-soft)" }}
+              >
+                {sensitivityMode ? "Sensitive" : "Standard"}
+              </button>
+            </div>
+          ) : undefined
+        }
+      />
 
-      {/* Content */}
-      <div className="flex-1 flex items-center justify-center py-6 overflow-y-auto">
+      <div className="flex-1 flex items-start justify-center pt-1 pb-6 overflow-y-auto">
         <AnimatePresence mode="wait">
           {phase === "intro" && (
             <motion.div key="intro" className="w-full">
@@ -280,9 +208,9 @@ export default function OnboardingPage() {
           {phase === "questions" && (
             <motion.div
               key={currentIndex}
-              initial={{ opacity: 0, x: 24 }}
+              initial={{ opacity: 0, x: 16 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -24 }}
+              exit={{ opacity: 0, x: -16 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
               className="w-full"
             >
@@ -297,16 +225,6 @@ export default function OnboardingPage() {
                 isLast={currentIndex === questions.length - 1}
                 currentIndex={currentIndex}
                 totalQuestions={questions.length}
-              />
-            </motion.div>
-          )}
-
-          {phase === "result" && resultArchetype && (
-            <motion.div key="result" className="w-full">
-              <ResultScreen
-                archetype={resultArchetype}
-                onContinue={() => router.push("/hub")}
-                onRetake={handleRetake}
               />
             </motion.div>
           )}
