@@ -1,83 +1,77 @@
 # Harold & Crew
 
-A gentle companion that helps people notice their patterns, understand
-their rhythms, and reconnect with the version of themselves they actually
-like. Built with Next.js 16, TypeScript, Tailwind CSS, and Supabase.
+**Regain your rhythm.** Harold & Crew is a wellness companion web app. Harold, a soft little lion, quietly notices your patterns in sleep, energy and movement, reflects them back in simple human language instead of charts, and suggests small, real-world steps and community activities that fit how you are doing.
 
-## Getting started
+**Live app:** [harold-and-crew-app.vercel.app](https://harold-and-crew-app.vercel.app)
+
+![Landing page](docs/design-references/01-landing.png)
+
+## What it does
+
+- **Archetype assessment.** A short onboarding quiz places you in one of six archetypes (for example "running on fumes" or "the night owl"), so suggestions start from where you actually are.
+- **Gentle pattern reflections.** Your patterns become short reflections and moods, not dashboards and numbers.
+- **AI coach.** Chat with Harold, a warm, non-judgmental coach that gives one small, doable step at a time and points to professionals for anything medical or heavy.
+- **Goals and progress.** Set priorities, check in, and see how things are moving over time.
+- **Real-world community.** Harold suggests 2 to 4 group activities nearby, such as run clubs or walks, instead of keeping you on a screen.
+- **Health connection flow.** A step-by-step flow for connecting health apps (simulated permissions in this prototype).
+
+## Screenshots
+
+| Onboarding question | Archetype reveal | Hub |
+| --- | --- | --- |
+| ![Question](docs/design-references/02-question-mornings.png) | ![Archetype](docs/design-references/09-archetype-reveal.png) | ![Hub](docs/design-references/10-hub.png) |
+
+## Built with
+
+- [Next.js 16](https://nextjs.org) (App Router) and React 19, written in TypeScript
+- Tailwind CSS 4 and Framer Motion for the interface and animations
+- [Supabase](https://supabase.com) for authentication and the PostgreSQL database
+- Anthropic API for the Harold AI coach
+- Deployed on [Vercel](https://vercel.com)
+
+## Project structure
+
+```
+src/app/          Pages (landing, onboarding, hub, coach, goals, settings) and API routes
+src/components/   Shared UI components
+src/lib/          Supabase clients, coach prompt, mascot registry
+public/mascots/   Harold and crew character illustrations
+supabase/         Database schema and migrations
+docs/             Design references and screenshots
+PRD.md            Product requirements document
+```
+
+## Run it locally
+
+You need Node.js 20 or newer.
 
 ```bash
+git clone https://github.com/iamnikhil7/Harold-and-Crew.git
+cd Harold-and-Crew
 npm install
+```
+
+Create a file named `.env.local` in the project folder with your own keys:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
+ANTHROPIC_API_KEY=your-anthropic-api-key
+```
+
+Set up the database by running `supabase/schema.sql` and the files in `supabase/migrations/` in your Supabase project's SQL editor. Then start the app:
+
+```bash
 npm run dev
 ```
 
-Open <http://localhost:3000>.
+Open [http://localhost:3000](http://localhost:3000). The landing page, onboarding and most screens work without keys; sign-in, saved data and the AI coach need them.
 
-## Repo layout
+## Deploy
 
-```
-.
-├── docs/
-│   └── design-references/   iPhone mock screenshots — the visual source of truth
-├── public/
-│   ├── mascots/             Harold + crew mascot PNGs (drop Figma exports here)
-│   ├── crew/                Pre-arranged mascot group compositions
-│   ├── team/                Founder headshots
-│   ├── brand/               Logos, wordmarks
-│   ├── images/              Lifestyle / product imagery
-│   └── icons/               SVG utility icons
-├── src/
-│   ├── app/                 Next.js App Router pages + API routes
-│   ├── components/          Shared React components
-│   │   ├── PhoneHeader.tsx  Shared mobile header (Harold lockup)
-│   │   ├── PillButton.tsx   Shared chocolate CTA pill
-│   │   ├── MascotImage.tsx  Mascot with auto-fallback to Harold
-│   │   └── ...
-│   └── lib/                 Data + domain logic
-│       ├── mascots.ts       Mascot name → public path registry
-│       ├── questions.ts     6-question onboarding quiz
-│       ├── scoring.ts       Archetype scoring from quiz answers
-│       └── archetypes.ts    10 archetype definitions
-└── supabase/                Schema + migrations
-```
+Import the repository into Vercel, add the same environment variables in the project settings, and deploy. Vercel builds it automatically on every push to `main`.
 
-## Asset conventions
+## Status
 
-### Mascots (`/public/mascots/`)
-
-Drop Figma PNG exports here using kebab-case filenames. See
-`/public/mascots/README.md` for the expected filename list. The app
-references mascots through `src/lib/mascots.ts`, and
-`<MascotImage name="...">` falls back to `harold.png` when a specific
-mascot is missing.
-
-### Team (`/public/team/`)
-
-Founder headshots. One file per founder, lowercase, no spaces.
-
-### Design references (`/docs/design-references/`)
-
-The iPhone mocks the app is being built against. Treat these as the
-source of truth for spacing, colors, typography, and motion.
-
-## App flow
-
-1. `/` — landing with "Let's Go!" CTA
-2. `/onboarding` — 6-question intake (mornings, movement, what you
-   stopped doing, average Tuesday, stress response, familiar patterns)
-3. `/connect-apps` — optional wearable / health app connections
-4. `/archetype` — archetype reveal with poetic tagline
-5. `/hub` — daily Harold note, anchor activity, suggestions
-
-## Tech
-
-- **Framework:** Next.js 16 (App Router), React 19
-- **Styling:** Tailwind CSS 4 + CSS variables (see `src/app/globals.css`)
-- **Motion:** framer-motion
-- **Backend:** Supabase (Auth, Postgres, Realtime, Storage)
-- **Deploy:** Vercel (auto-deploys from `main`)
-
-## Deployment
-
-Pushing to `main` auto-deploys to the production Vercel URL. Feature
-branches get their own preview URLs.
+This is a working prototype. Health data connections are simulated, and the community activity suggestions use sample data unless event API keys are added.
