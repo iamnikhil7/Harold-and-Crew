@@ -14,6 +14,7 @@
 - **Goals and progress.** Set priorities, check in, and see how things are moving over time.
 - **Real-world community.** Harold suggests 2 to 4 group activities nearby, such as run clubs or walks, instead of keeping you on a screen.
 - **Health connection flow.** A step-by-step flow for connecting health apps (simulated permissions in this prototype).
+- **Works on any screen.** A full website on desktop and a phone layout on mobile, following the real screen size.
 
 ## Screenshots
 
